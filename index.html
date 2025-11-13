@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // 1
+function capitalizeFirst(str) {
+  if (str === "") {
+    return str; 
+  }
+  let first = str.charAt(0).toUpperCase(); 
+  let rest = str.slice(1);                 
+  return first + rest;
+}
+let s1 = prompt("Введіть рядок:", "");
+if (s1 === null) {
+  alert("Скасовано");
+} 
+else if (s1.trim() === "") {
+  alert("Ви ввели порожній рядок");
+} 
+else {
+  let res1 = capitalizeFirst(s1);
+  alert("Результат: " + res1);
+}
+// 2
+function isSpam(str) {
+  let lower = str.toLowerCase();
+  let hasFree = ~lower.indexOf("безкоштовно");
+  let hasGuarantee = ~lower.indexOf("гарантія");
+  return !(hasFree || hasGuarantee);
+}
+let s2 = prompt("Введіть текст:", "");
+if (!s2) {
+  alert("Рядок порожній");
+} else {
+  alert(isSpam(s2));
+}
+// 3
+function findAllSubstr(text, sub) {
+  let positions = [];
+  let pos = 0;
+
+  while (true) {
+    let found = text.indexOf(sub, pos);
+    if (found === -1) break;
+    positions.push(found);
+    pos = found + 1;
+  }
+  return positions;
+}
+
+let text = "бредуть бобри в сирі бори. бобри хоробрі, а для бобрят добрі";
+
+while (true) {
+  let sub = prompt("Введіть підрядок для пошуку (Скасувати = вихід):", "ри");
+
+  if (sub === null) break;      // вихід із циклу
+  if (sub === "") {
+    alert("Рядок порожній!");
+    continue;                   // нова ітерація
+  }
+
+  let positions = findAllSubstr(text, sub);
+
+  if (positions.length === 0) {
+    alert("Не знайдено.");
+  } else {
+    alert("Позиції: " + positions.join(", "));
+  }
+}
+    </script>
+</body>
+</html>
